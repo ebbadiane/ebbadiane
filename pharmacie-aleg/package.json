@@ -1,0 +1,8 @@
+{
+  "name": "pharmacie-aleg",
+  "version": "1.0.0",
+  "description": "Gestion de pharmacie (stock, caisse, finances) — Aleg, Mauritanie",
+  "main": "server.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": { "start": "node --no-warnings server.js", "seed": "node --no-warnings seed.js", "test": "node --no-warnings --test test/*.test.js" }
+}
