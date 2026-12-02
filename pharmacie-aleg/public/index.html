@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pharmacie d'Aleg — Gestion</title>
+<style>
+:root{--g:#0b7a4b;--g2:#e7f5ee;--bg:#f4f6f5;--t:#1c2623;--m:#66736e;--b:#dbe2de;--r:#c0392b;--o:#d98324;--w:#fff}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--t)}
+button,input,select{font:inherit}
+#login{max-width:340px;margin:12vh auto;background:var(--w);padding:28px;border-radius:12px;box-shadow:0 2px 14px #0001}
+#app{display:none;min-height:100vh}
+nav{background:var(--g);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:2px;padding:6px 10px;position:sticky;top:0;z-index:5}
+nav b{margin-right:12px}nav a{color:#fff;text-decoration:none;padding:7px 11px;border-radius:7px;opacity:.85}
+nav a.on,nav a:hover{background:#ffffff26;opacity:1}nav .sp{flex:1}
+main{max-width:1200px;margin:0 auto;padding:16px}
+h2{margin:4px 0 14px}h3{margin:0 0 10px}
+.card{background:var(--w);border:1px solid var(--b);border-radius:10px;padding:14px;margin-bottom:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-bottom:14px}
+.kpi{background:var(--w);border:1px solid var(--b);border-radius:10px;padding:12px}
+.kpi small{color:var(--m)}.kpi div{font-size:22px;font-weight:700}.kpi.warn div{color:var(--r)}.kpi.ok div{color:var(--g)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--b)}
+th{font-size:12px;text-transform:uppercase;color:var(--m)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+input,select{padding:8px 10px;border:1px solid var(--b);border-radius:7px;background:#fff;max-width:100%}
+label{display:block;font-size:12px;color:var(--m);margin:8px 0 3px}
+.btn{background:var(--g);color:#fff;border:0;padding:8px 14px;border-radius:7px;cursor:pointer}
+.btn.s{background:var(--g2);color:var(--g)}.btn.d{background:#fbe9e7;color:var(--r)}.btn:disabled{opacity:.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}.row>*{flex:1;min-width:120px}.row>.btn{flex:0 0 auto}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;background:var(--g2);color:var(--g)}
+.tag.r{background:#fbe9e7;color:var(--r)}.tag.o{background:#fdf0dc;color:var(--o)}
+.pos{display:grid;grid-template-columns:1fr 380px;gap:14px}@media(max-width:850px){.pos{grid-template-columns:1fr}}
+.bars{display:flex;align-items:flex-end;gap:5px;height:120px}.bars div{flex:1;background:var(--g);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.bars span{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:10px;color:var(--m)}
+.err{color:var(--r);min-height:20px}.muted{color:var(--m)}.big{font-size:26px;font-weight:700}
+dialog{border:0;border-radius:12px;padding:20px;max-width:560px;width:94vw;box-shadow:0 8px 40px #0004}
+#ticket{display:none}
+@media print{body>*:not(#ticket){display:none!important}#ticket{display:block;font:12px monospace;width:72mm}}
+</style>
+</head>
+<body>
+<div id="login"><h2>🏥 Pharmacie d'Aleg</h2><p class="muted">Connexion</p>
+<label>Identifiant</label><input id="lu" autofocus style="width:100%"><label>Mot de passe</label><input id="lp" type="password" style="width:100%">
+<p class="err" id="le"></p><button class="btn" id="lb" style="width:100%">Se connecter</button></div>
+<div id="app"><nav id="nav"></nav><main id="main"></main></div>
+<dialog id="dlg"></dialog><div id="ticket"></div>
+<script src="app.js"></script>
+</body></html>
